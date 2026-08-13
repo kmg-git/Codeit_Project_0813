@@ -94,8 +94,8 @@ public class Main {
                     case 5:
                         System.out.println("변경할 동물의 이름을 입력하세요 : ");
                         inputString=sc.next();
-                        for(int i = 0; i<zoo.size(); i++){
-                            if(zoo.get(i).getName().equals(inputString)){
+                        for(Animal animal : zoo){
+                            if(animal.getName().equals(inputString)){
                                 System.out.println("기분은 아래 목록이 있습니다.");
                                 for(HealthStatus healthStatus : HealthStatus.values()){
                                     System.out.println(healthStatus);
@@ -103,7 +103,7 @@ public class Main {
                                 System.out.println("변경할 기분은 : ");
                                 inputString = sc.next();
 
-                                zoo.get(i).setHealthStatus(HealthStatus.valueOf(inputString));
+                                animal.setHealthStatus(HealthStatus.valueOf(inputString));
                             }
                         }
 

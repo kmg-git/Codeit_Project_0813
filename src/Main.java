@@ -19,6 +19,8 @@ public class Main {
             System.out.println("===== 동물원 접수 =====\n" +
                     "1. 동물 등록\n" +
                     "2. 전체 동물 목록 보기\n" +
+                    "3. 훈련 가능한 동물 훈련시키기\n" +
+                    "4. 먹이주기"+
                     "0. 종료");
             Scanner sc = new Scanner(System.in);
             inputInt = sc.nextInt();
@@ -58,8 +60,22 @@ public class Main {
                         zoo[i].makeSount();
 
                     }
+                    break;
 
-
+                case 3:
+                    for(int i = 0; i<zooCount; i++){
+                        if(zoo[i] instanceof Trainable){
+                            ((Trainable) zoo[i]).train();
+                        }
+                    }
+                    break;
+                case 4:
+                    for(int i = 0; i<zooCount; i++){
+                        if(zoo[i] instanceof Feedable){
+                            System.out.println(zoo[i].getName()+"에게 줄 사료 : ");
+                            ((Feedable) zoo[i]).feed(sc.next());
+                        }
+                    }
 
                     break;
 

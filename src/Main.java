@@ -1,4 +1,5 @@
 import java.util.*;
+import java.util.stream.Collectors;
 
 //TIP 코드를 <b>실행</b>하려면 <shortcut actionId="Run"/>을(를) 누르거나
 // 에디터 여백에 있는 <icon src="AllIcons.Actions.Execute"/> 아이콘을 클릭하세요.
@@ -16,6 +17,7 @@ public class Main {
         ArrayList<Animal> zoo = new ArrayList<>();
         Set<String> nameSet = new HashSet<>();
         Map<String, List<Animal>> keeperToAnimals = new HashMap<>();
+        Map<String, List<Integer>> keeperGroups = new HashMap<>();
 
 
         while(inputInt!=0)
@@ -127,6 +129,38 @@ public class Main {
                             animal.introduce();
                         }
                     case 7:
+                        for (Map.Entry<String, List<Animal>> entry : keeperToAnimals.entrySet()) {
+
+                            String keeper = entry.getKey();
+                            List<Animal> animals = entry.getValue();
+
+                            int dogCount = 0;
+                            int catCount = 0;
+                            int birdCount = 0;
+
+                            for (Animal animal : animals) {
+                                switch (animal.getType()) {
+                                    case DOG:
+                                        dogCount++;
+                                        break;
+                                    case CAT:
+                                        catCount++;
+                                        break;
+                                    case BIRD:
+                                        birdCount++;
+                                        break;
+                                }
+                            }
+
+                            keeperGroups.put(
+                                    keeper,
+                                    List.of(dogCount, catCount, birdCount)
+                            );
+                        }
+                        System.out.println("개,고양이,새 순서로 담당 마릿수");
+                        System.out.println(keeperGroups);
+
+                        //끄아악
                         break;
 
                     case 0 :

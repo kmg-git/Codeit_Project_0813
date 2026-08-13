@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.InputMismatchException;
-import java.util.Optional;
-import java.util.Scanner;
+import java.util.*;
 
 //TIP 코드를 <b>실행</b>하려면 <shortcut actionId="Run"/>을(를) 누르거나
 // 에디터 여백에 있는 <icon src="AllIcons.Actions.Execute"/> 아이콘을 클릭하세요.
@@ -9,16 +6,16 @@ public class Main {
     public static void main(String[] args) {
         int inputInt=5;
         String inputString =" ";
-
-
-
         String name = " ";
         String species = " ";
         int age = 0;
         //Animal animal;
+        String keeperName=" ";
 
 
         ArrayList<Animal> zoo = new ArrayList<>();
+        Set<String> nameSet = new HashSet<>();
+        Map<String, List<Animal>> keeperToAnimals = new HashMap<>();
 
 
         while(inputInt!=0)
@@ -45,11 +42,18 @@ public class Main {
                         System.out.print("이름을 입력하세요 : ");
                         name = sc.next();
 
-                        for(Animal animal : zoo){
+                        if(nameSet.contains(name)){
+                            throw new IllegalStateException("중복된 이름");
+                        }
+                        else{
+                            nameSet.add(name);
+                        }
+
+                        /*for(Animal animal : zoo){
                             if(animal.getName().equals(name)){
                                 throw new IllegalStateException("중복된 이름");
                             }
-                        }
+                        }*/
 
                         System.out.print("나이를 입력하세요 : ");
                         age = sc.nextInt();

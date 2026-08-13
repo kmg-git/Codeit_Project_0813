@@ -1,4 +1,4 @@
-public class Animal {
+abstract public class Animal {
     private String name, species;
     private int age;
 
@@ -26,8 +26,6 @@ public class Animal {
         return age;
     }
 
-    public void  makeSount(){
-        System.out.println("...");
-    }
+    abstract public void  makeSount();
 
 }

@@ -27,6 +27,8 @@ public class Main {
                         "3. 훈련 가능한 동물 훈련시키기\n" +
                         "4. 먹이주기\n"+
                         "5. 동물 건강상태 변경\n" +
+                        "6. 사육사별 담당 동물 보기\n"+
+                        "7. 사육사별 전체 현황 보기\n"+
                         "0. 종료");
                 Scanner sc = new Scanner(System.in);
                 inputInt = sc.nextInt();
@@ -69,7 +71,12 @@ public class Main {
                                 zoo.add(new Bird(name,age));
                                 break;
                         }
-                        break;
+                        System.out.println("담당 사육사를 입력하세요 : ");
+                        keeperName = sc.next();
+
+                        keeperToAnimals.computeIfAbsent(keeperName, key -> new ArrayList<>()).add(zoo.get(zoo.size()-1));
+
+                        break;//////////////////////////////////////////////////////1번
 
                     case 2 :
                         for(Animal animal : zoo){
@@ -112,9 +119,19 @@ public class Main {
                         }
 
                         break;
+                    case 6:
+                        System.out.println("사육사 이름을 입력하세요 : ");
+                        keeperName = sc.next();
+                        //System.out.println(keeperToAnimals.get(keeperName));
+                        for(Animal animal : keeperToAnimals.get(keeperName)){
+                            animal.introduce();
+                        }
+                    case 7:
+                        break;
 
                     case 0 :
                         System.out.println("프로그램 종료");
+
 
                         break;
 

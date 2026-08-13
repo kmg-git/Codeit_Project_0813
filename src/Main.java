@@ -6,6 +6,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         int inputInt=5;
+        String inputString =" ";
 
         String name = " ";
         String species = " ";
@@ -20,7 +21,8 @@ public class Main {
                     "1. 동물 등록\n" +
                     "2. 전체 동물 목록 보기\n" +
                     "3. 훈련 가능한 동물 훈련시키기\n" +
-                    "4. 먹이주기"+
+                    "4. 먹이주기\n"+
+                    "5. 동물 건강상태 변경\n" +
                     "0. 종료");
             Scanner sc = new Scanner(System.in);
             inputInt = sc.nextInt();
@@ -74,6 +76,23 @@ public class Main {
                         if(zoo[i] instanceof Feedable){
                             System.out.println(zoo[i].getName()+"에게 줄 사료 : ");
                             ((Feedable) zoo[i]).feed(sc.next());
+                        }
+                    }
+
+                    break;
+                case 5:
+                    System.out.println("변경할 동물의 이름을 입력하세요 : ");
+                    inputString=sc.next();
+                    for(int i = 0; i<zooCount; i++){
+                        if(zoo[i].getName().equals(inputString)){
+                            System.out.println("기분은 아래 목록이 있습니다.");
+                            for(HealthStatus healthStatus : HealthStatus.values()){
+                                System.out.println(healthStatus);
+                            }
+                            System.out.println("변경할 기분은 : ");
+                            inputString = sc.next();
+
+                            zoo[i].setHealthStatus(HealthStatus.valueOf(inputString));
                         }
                     }
 

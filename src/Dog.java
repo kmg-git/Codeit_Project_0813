@@ -1,6 +1,6 @@
 public class Dog extends Animal implements Feedable,Trainable{
     public Dog(String name, int age){
-        super(name,"개", age);
+        super(name,AnimalType.DOG, age);
     }
 
 

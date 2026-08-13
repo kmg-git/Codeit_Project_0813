@@ -9,7 +9,9 @@ abstract public class Animal {
         this.type=type;
         if(age<0){
             this.age=0;
-            System.out.println("나이는 음수일 수 없습니다 0으로 수정합니다.");
+            throw new IllegalArgumentException("나이 음수 x");
+            //System.out.println("나이는 음수일 수 없습니다 0으로 수정합니다.");
+
         }
         else{
             this.age=age;
@@ -21,8 +23,9 @@ abstract public class Animal {
 
     public void setAge(int age) {
         if(age<0){
-            System.out.println("나이는 -일 수 없습니다");
-            return;
+            throw new IllegalArgumentException("나이 음수 x");
+            /*System.out.println("나이는 -일 수 없습니다");
+            return;*/
         }
         this.age = age;
     }

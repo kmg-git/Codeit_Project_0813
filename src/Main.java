@@ -28,27 +28,34 @@ public class Main {
                         System.out.println("배열이 가득 찼습니다");
                         break;
                     }
+                    System.out.println("1. 개  2. 고양이  3. 새");
+                    inputInt = sc.nextInt();
+
                     System.out.print("이름을 입력하세요 : ");
                     name = sc.next();
 
-                    System.out.print("종을 입력하세요 : ");
-                    species = sc.next();
-
                     System.out.print("나이를 입력하세요 : ");
                     age = sc.nextInt();
-                    zoo[zooCount] = new Animal(name,species,age);
+
+                    switch (inputInt){
+                        case 1 :
+                            zoo[zooCount] = new Dog(name,age);
+                            break;
+                        case 2:
+                            zoo[zooCount] = new Cat(name,age);
+                            break;
+                        case 3:
+                            zoo[zooCount] = new Bird(name,age);
+                            break;
+                    }
+
                     zooCount++;
                     break;
 
                 case 2 :
                     for(int i = 0; i<zooCount; i++){
-                        name=zoo[i].getName();
-                        species=zoo[i].getSpecies();
-                        age=zoo[i].getAge();
-
-                        System.out.println("이름 : "+name);
-                        System.out.println("종 : "+species);
-                        System.out.println("나이 : "+age + "\n");
+                        zoo[i].introduce();//stage2에서 했어야 했지만 누락되서 3에서 작업
+                        zoo[i].makeSount();
 
                     }
 

@@ -26,4 +26,8 @@ public class Animal {
         return age;
     }
 
+    public void  makeSount(){
+        System.out.println("...");
+    }
+
 }
